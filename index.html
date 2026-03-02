@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d40000">
+<title>China Trip 2026</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
+  background:#f2f2f7;
+}
+header{
+  padding:16px;
+  font-weight:700;
+  font-size:18px;
+}
+.screen{display:none;padding:16px}
+.screen.active{display:block}
+.card{
+  background:white;
+  padding:14px;
+  border-radius:16px;
+  margin-bottom:14px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+textarea{
+  width:100%;
+  border-radius:12px;
+  padding:10px;
+  margin-top:6px;
+  font-size:14px;
+}
+button{
+  margin-top:8px;
+  padding:10px 14px;
+  border:none;
+  border-radius:12px;
+  font-weight:600;
+}
+.copy{background:#111;color:white}
+.map{background:#e0f2fe}
+.tabbar{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  background:white;
+  border-top:1px solid #ddd;
+}
+.tab{
+  flex:1;
+  padding:12px;
+  text-align:center;
+  font-size:14px;
+}
+.tab.active{font-weight:700}
+body{padding-bottom:70px}
+</style>
+</head>
+
+<body>
+
+<header>🇨🇳 China Trip 2026</header>
+
+<div id="route" class="screen active">
+  <div class="card">
+    <b>Чунцин — 重庆假日江畔酒店（解放碑洪崖洞店）</b>
+    <textarea readonly id="cqhotel">重庆假日江畔酒店（解放碑洪崖洞店）
+重庆市渝中区沧白路73号 永中国际大厦15楼</textarea>
+    <button class="copy" onclick="copyText('cqhotel')">📋 Скопировать</button>
+    <button class="map" onclick="openAmap('重庆假日江畔酒店 解放碑洪崖洞店')">🟦 Amap</button>
+  </div>
+</div>
+
+<div id="food" class="screen">
+  <div class="card">
+    <b>🥘 Hot Pot (重庆火锅)</b>
+    <textarea readonly id="hotpot">我们要鸳鸯锅，一半辣，一半不辣。</textarea>
+    <button class="copy" onclick="copyText('hotpot')">📋 Скопировать</button>
+    <button class="map" onclick="openAmap('重庆火锅')">🟦 Найти в Amap</button>
+    <div style="margin-top:10px;">
+      <a href="https://radiotochki.net/blog/travel/kitayskiy-hot-pot-hogo-polnoe-rukovodstvo-dlya-novichkov-ot-vybora-bulona-do-sekretov-sousa.html" target="_blank">
+        📖 Полное руководство
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="addrs" class="screen">
+  <div class="card">
+    <b>Основные станции</b>
+    <textarea readonly id="stations">重庆北站
+张家界西站
+凤凰古城站
+桂林北站
+阳朔站
+广州南站</textarea>
+    <button class="copy" onclick="copyText('stations')">📋 Скопировать</button>
+  </div>
+</div>
+
+<nav class="tabbar">
+  <div class="tab active" onclick="setTab('route',this)">🧭 Маршрут</div>
+  <div class="tab" onclick="setTab('food',this)">🍜 Еда</div>
+  <div class="tab" onclick="setTab('addrs',this)">📍 Адреса</div>
+</nav>
+
+<script>
+function setTab(id,el){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function copyText(id){
+  const el=document.getElementById(id);
+  el.select();
+  document.execCommand('copy');
+}
+function openAmap(q){
+  const scheme="iosamap://path?dname="+encodeURIComponent(q)+"&dev=0&t=0";
+  window.location.href=scheme;
+}
+</script>
+
+</body>
+</html>
